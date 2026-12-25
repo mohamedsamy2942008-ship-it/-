@@ -1,0 +1,43 @@
+import { StadiumDefinition } from '../game/types';
+
+export const DEFAULT_STADIUMS: StadiumDefinition[] = [
+  {
+    id: 'pro_arena',
+    theme: 'pro_arena',
+    nameEn: 'Pro Arena',
+    nameAr: 'الملعب الاحترافي',
+    subtitleEn: 'Open-air floodlit football stadium with towering stands',
+    subtitleAr: 'ملعب كرة قدم احترافي مفتوح بمدرجات عالية وإضاءة كاملة',
+    defaultLighting: 'night',
+    enclosed: false,
+    crowdCapacity: '65,000',
+    priceCoins: 0,
+    unlockedByDefault: true,
+  },
+  {
+    id: 'closed_dome',
+    theme: 'closed_dome',
+    nameEn: 'Closed Dome Arena',
+    nameAr: 'الملعب المغلق',
+    subtitleEn: 'Steel-arched indoor combat arena with glass rebound walls',
+    subtitleAr: 'ملعب مغلق للمباريات القتالية بجدران ارتداد زجاجية وإضاءة داخلية',
+    defaultLighting: 'night',
+    enclosed: true,
+    crowdCapacity: '32,000',
+    priceCoins: 0,
+    unlockedByDefault: true,
+  },
+  {
+    id: 'championship',
+    theme: 'championship',
+    nameEn: 'Championship Stadium',
+    nameAr: 'ملعب البطولة',
+    subtitleEn: 'Flagship global finals bowl with golden halo canopy',
+    subtitleAr: 'ملعب البطولة الكبرى بسقف ذهبي وألعاب نارية عند الأهداف',
+    defaultLighting: 'day',
+    enclosed: false,
+    crowdCapacity: '92,000',
+    priceCoins: 500,
+    unlockedByDefault: false,
+  },
+];

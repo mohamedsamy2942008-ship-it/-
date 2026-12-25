@@ -1,0 +1,16 @@
+{
+  "folder": "Assets/Animations",
+  "acceptedFormats": ["application/json", "model/gltf-binary", "application/octet-stream"],
+  "clips": [
+    { "id": "idle", "labelAr": "استعداد", "labelEn": "Idle Stance", "durationSec": 1.2, "source": "procedural" },
+    { "id": "run", "labelAr": "جري", "labelEn": "Sprint Cycle", "durationSec": 0.6, "source": "procedural" },
+    { "id": "jump", "labelAr": "قفز", "labelEn": "Athletic Jump", "durationSec": 0.7, "source": "procedural" },
+    { "id": "kick", "labelAr": "تسديد", "labelEn": "Power Kick", "durationSec": 0.45, "source": "procedural" },
+    { "id": "tackle", "labelAr": "افتكاك", "labelEn": "Wrestling Tackle", "durationSec": 0.55, "source": "procedural" },
+    { "id": "special", "labelAr": "حركة خاصة", "labelEn": "Cyclone Special", "durationSec": 0.85, "source": "procedural" },
+    { "id": "knockdown", "labelAr": "إسقاط رياضي", "labelEn": "Takedown Roll", "durationSec": 1.1, "source": "procedural" },
+    { "id": "celebrate_flip", "labelAr": "شقلبة خلفية", "labelEn": "Backflip Celebration", "durationSec": 1.4, "source": "procedural" },
+    { "id": "celebrate_slide", "labelAr": "انزلاق احتفالي", "labelEn": "Knee Slide", "durationSec": 1.2, "source": "procedural" },
+    { "id": "celebrate_belt", "labelAr": "رفع الحزام", "labelEn": "Champion Belt Raise", "durationSec": 1.5, "source": "procedural" }
+  ]
+}

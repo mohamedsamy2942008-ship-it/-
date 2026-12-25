@@ -1,0 +1,13 @@
+{
+  "folder": "Assets/Players",
+  "acceptedFormats": ["image/png", "image/jpeg", "image/webp"],
+  "maxSizeBytes": 3145728,
+  "slots": [
+    { "playerId": "titan", "filename": "" },
+    { "playerId": "falcon", "filename": "" },
+    { "playerId": "volt", "filename": "" },
+    { "playerId": "cobra", "filename": "" },
+    { "playerId": "atlas", "filename": "" },
+    { "playerId": "blaze", "filename": "" }
+  ]
+}

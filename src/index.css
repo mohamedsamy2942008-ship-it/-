@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --gf-bg: #080c14;
+  --gf-surface: #111827;
+  --gf-surface-2: #182235;
+  --gf-border: rgba(255, 255, 255, 0.1);
+  --gf-accent: #f59e0b;
+  --gf-accent-2: #ea580c;
+  --gf-pitch: #16a34a;
+  --gf-danger: #ef4444;
+  --gf-sky: #38bdf8;
+  --gf-text: #f8fafc;
+  --gf-muted: #94a3b8;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--gf-bg);
+  color: var(--gf-text);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+html[dir='rtl'] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Cairo', sans-serif;
+}
+
+html[dir='rtl'] .font-display {
+  font-family: 'Cairo', 'Barlow Condensed', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-none-select {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Smooth panel scrollbars */
+.gf-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.gf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gf-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "folder": "Assets/Stadiums",
+  "acceptedFormats": ["image/png", "image/jpeg", "image/webp"],
+  "maxSizeBytes": 3145728,
+  "slots": [
+    { "stadiumId": "pro_arena", "filename": "" },
+    { "stadiumId": "closed_dome", "filename": "" },
+    { "stadiumId": "championship", "filename": "" }
+  ]
+}

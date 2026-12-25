@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public player profile visible on leaderboards and multiplayer lobbies.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "points": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "goalsScored": { "type": "integer" },
+        "takedowns": { "type": "integer" },
+        "selectedPlayerId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "selectedStadiumId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equippedBallId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equippedKitId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equippedBootsId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equippedCelebrationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equippedWeaponId": { "type": "string", "enum": ["gloves", "bat", "net", "hammer", "bolt", "shield"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "level", "points", "coins", "wins", "losses", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Private PII isolated strictly to the account owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "isBanned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "language", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "A shop item owned by a specific player.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["weapon", "character", "kit", "boots", "celebration", "ball", "stadium"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "purchasedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "category", "ownerId", "purchasedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Recorded match result for history and rankings.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opponentName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "mode": { "type": "string", "enum": ["online", "quick", "friends", "tournament", "training"] },
+        "stadiumId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerScore": { "type": "integer" },
+        "opponentScore": { "type": "integer" },
+        "takedowns": { "type": "integer" },
+        "result": { "type": "string", "enum": ["win", "loss", "draw"] },
+        "coinsEarned": { "type": "integer" },
+        "pointsDelta": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "ownerId", "opponentName", "mode", "playerScore", "opponentScore", "result", "createdAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Lobby room metadata for Online and Friends matches.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]+$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "guestId": { "type": "string", "maxLength": 128 },
+        "guestName": { "type": "string", "maxLength": 48 },
+        "stadiumId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lighting": { "type": "string", "enum": ["day", "night"] },
+        "isPrivate": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "code", "hostId", "hostName", "stadiumId", "lighting", "isPrivate", "status", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Daily, weekly, or global league tournaments.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tier": { "type": "string", "enum": ["daily", "weekly", "global"] },
+        "prizeCoins": { "type": "integer" },
+        "entryFee": { "type": "integer" },
+        "maxPlayers": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "active", "completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "titleEn", "titleAr", "tier", "prizeCoins", "status", "updatedAt"]
+    },
+    "CustomPlayer": {
+      "title": "CustomPlayer",
+      "description": "Admin-managed fighter roster overrides.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "speed": { "type": "integer" },
+        "strength": { "type": "integer" },
+        "shooting": { "type": "integer" },
+        "dribbling": { "type": "integer" },
+        "rating": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "maxLength": 16 },
+        "accentColor": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerId", "nameEn", "nameAr", "speed", "strength", "shooting", "dribbling", "rating", "updatedAt"]
+    },
+    "CustomStadium": {
+      "title": "CustomStadium",
+      "description": "Admin-managed stadium metadata.",
+      "type": "object",
+      "properties": {
+        "stadiumId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "theme": { "type": "string", "enum": ["pro_arena", "closed_dome", "championship"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "defaultLighting": { "type": "string", "enum": ["day", "night"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["stadiumId", "nameEn", "nameAr", "theme", "defaultLighting", "updatedAt"]
+    },
+    "ShopItemConfig": {
+      "title": "ShopItemConfig",
+      "description": "Admin-managed shop catalog item.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "category": { "type": "string", "enum": ["weapon", "character", "kit", "boots", "celebration", "ball", "stadium"] },
+        "price": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "nameEn", "nameAr", "category", "price", "active", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "In-game announcement / ad banner managed by admins.",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "textEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "textAr": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementId", "textEn", "textAr", "active", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Player conduct or bug report for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "reporterId", "targetName", "reason", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marks a UID as having administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public player stats and equipped loadout."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Private user email and account status."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Owned virtual shop items per user."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Player match history records."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Active multiplayer rooms metadata."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Daily, weekly, and global tournaments."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public leaderboard snapshots indexed by points."
+    },
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/CustomPlayer" },
+      "description": "Admin-managed fighter definitions."
+    },
+    "/stadiums/{stadiumId}": {
+      "schema": { "$ref": "#/entities/CustomStadium" },
+      "description": "Admin-managed stadium metadata."
+    },
+    "/shopItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ShopItemConfig" },
+      "description": "Admin-managed shop catalog overrides."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Admin-managed in-game announcements."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Player moderation and issue reports."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized game administrator registry."
+    }
+  }
+}

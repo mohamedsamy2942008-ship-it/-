@@ -1,0 +1,13 @@
+{
+  "appId": "com.goalfight.app",
+  "appName": "GOAL FIGHT",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080c14",
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
